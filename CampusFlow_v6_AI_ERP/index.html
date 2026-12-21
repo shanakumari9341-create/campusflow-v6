@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow — Login</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.16), transparent 45%),
+        #0b0d1e;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 32px;
+      border-radius: 24px;
+      background: rgba(34, 14, 74, 0.88);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ffffff 0%, #f472b6 48%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 28px rgba(244, 114, 182, 0.25);
+    }
+    .subtitle {
+      margin: 10px 0 26px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    label {
+      display: block;
+      margin: 14px 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      background: rgba(25, 11, 56, 0.9);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #67e8f9;
+      box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.16);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-login {
+      flex: 1;
+      background: linear-gradient(90deg, #f472b6, #a855f7);
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
+    }
+    .btn-demo {
+      background: rgba(45, 21, 88, 0.95);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      padding: 13px 18px;
+    }
+    .meta {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .link-row {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #67e8f9;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .set-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 114, 182, 0.25);
+    }
+    .btn-save {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(90deg, #06b6d4, #2563eb);
+    }
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      min-height: 18px;
+      color: #67e8f9;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CampusFlow</h1>
+    <div class="subtitle">Welcome Shana Singh</div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <label for="userId">User / Student ID</label>
+      <input id="userId" placeholder="admin or SHANA2026" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" required />
+
+      <div class="actions">
+        <button class="btn btn-login" type="submit">Login</button>
+        <button class="btn btn-demo" type="button" onclick="fillDemo()">Fill Demo</button>
+      </div>
+    </form>
+
+    <div class="meta" id="credHint">ID: <strong>admin</strong> (or <strong>SHANA2026</strong>) | Password: <strong>campusflow</strong></div>
+
+    <div class="link-row">
+      <button class="link-btn" type="button" onclick="toggleSetBox()">Set / Change Password</button>
+    </div>
+
+    <div class="set-box hidden" id="setBox">
+      <label for="newId">New User / Student ID</label>
+      <input id="newId" placeholder="admin or SHANA2026" />
+
+      <label for="newPass">New Password</label>
+      <input id="newPass" type="password" placeholder="Enter new password" />
+
+      <label for="confirmPass">Confirm New Password</label>
+      <input id="confirmPass" type="password" placeholder="Re-enter new password" />
+
+      <button class="btn btn-save" type="button" onclick="saveNewAuth()">Save Password</button>
+    </div>
+
+    <div class="status" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const AUTH_KEY = 'campusflow_auth_v1';
+    const defaultAuth = { ids: ['admin', 'SHANA2026'], password: 'campusflow' };
+
+    function getAuth() {
+      try {
+        return JSON.parse(localStorage.getItem(AUTH_KEY)) || { ...defaultAuth };
+      } catch {
+        return { ...defaultAuth };
+      }
+    }
+
+    function renderHint() {
+      const auth = getAuth();
+      const primary = auth.ids[0] || 'admin';
+      const secondary = auth.ids[1] || 'SHANA2026';
+      document.getElementById('credHint').innerHTML =
+        `ID: <strong>${primary}</strong> (or <strong>${secondary}</strong>) | Password: <strong>${auth.password}</strong>`;
+      document.getElementById('newId').value = primary;
+    }
+
+    function toggleSetBox() {
+      document.getElementById('setBox').classList.toggle('hidden');
+      document.getElementById('statusMsg').textContent = '';
+    }
+
+    function fillDemo() {
+      const auth = getAuth();
+      document.getElementById('userId').value = auth.ids[0] || 'admin';
+      document.getElementById('password').value = auth.password;
+      document.getElementById('statusMsg').textContent = 'Demo credentials filled.';
+    }
+
+    function saveNewAuth() {
+      const newId = document.getElementById('newId').value.trim();
+      const newPass = document.getElementById('newPass').value;
+      const confirmPass = document.getElementById('confirmPass').value;
+      const status = document.getElementById('statusMsg');
+
+      if (!newId || !newPass) {
+        status.textContent = 'ID aur new password dono bharo.';
+        return;
+      }
+      if (newPass !== confirmPass) {
+        status.textContent = 'Confirm password match nahi kar raha.';
+        return;
+      }
+
+      const current = getAuth();
+      const updatedIds = [newId, ...(current.ids || []).filter(x => x !== newId)].slice(0, 2);
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ ids: updatedIds, password: newPass }));
+
+      document.getElementById('userId').value = newId;
+      document.getElementById('password').value = newPass;
+      document.getElementById('newPass').value = '';
+      document.getElementById('confirmPass').value = '';
+      document.getElementById('setBox').classList.add('hidden');
+      renderHint();
+      status.textContent = `Password updated for ${newId}.`;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('userId').value.trim();
+      const pass = document.getElementById('password').value;
+      const auth = getAuth();
+      const status = document.getElementById('statusMsg');
+
+      const validId = auth.ids.some(x => x.toLowerCase() === id.toLowerCase());
+      if (validId && pass === auth.password) {
+        status.textContent = `Login successful — Welcome ${id}!`;
+      } else {
+        status.textContent = 'Invalid ID or password.';
+      }
+    }
+
+    renderHint();
+  </script>
+</body>
+</html>
