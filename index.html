@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -201,7 +201,7 @@
               <div class="cf-stack-row"><span class="cf-tile">S</span><span class="cf-word">YSTEM PRO</span></div>
             </div>
           </div>
-          <div class="cf-tagline">Academic Excellence • Smart ERP</div>
+          <div class="cf-tagline">Academic Excellence � Smart ERP</div>
         </div>
         <h1 class="brand-title">CampusFlow <span>Pro</span></h1>
         <p class="brand-sub">Sign in with your Registration Number to open your personal academic workspace.</p>
@@ -312,7 +312,7 @@
           <div class="grid-4">
             <div class="card"><div class="kpi-label">CGPA</div><div class="kpi-val" id="k1Val">0.00</div></div>
             <div class="card"><div class="kpi-label">Attendance</div><div class="kpi-val" id="k2Val">0%</div></div>
-            <div class="card"><div class="kpi-label">Fee Paid</div><div class="kpi-val" id="k3Val">₹0</div></div>
+            <div class="card"><div class="kpi-label">Fee Paid</div><div class="kpi-val" id="k3Val">?0</div></div>
             <div class="card"><div class="kpi-label">Fee Status</div><div class="kpi-val" id="k4Val">Paid</div></div>
           </div>
           <div class="grid-2">
@@ -339,7 +339,7 @@
                 <div><label>CGPA</label><input id="stuCgpa" type="number" step="0.01" min="0" max="10" placeholder="8.9" /></div>
                 <div><label>Attendance %</label><input id="stuAtt" type="number" min="0" max="100" placeholder="90" /></div>
               </div>
-              <label>Fee Paid (₹)</label><input id="stuFeeAmt" type="number" min="0" placeholder="45000" />
+              <label>Fee Paid (?)</label><input id="stuFeeAmt" type="number" min="0" placeholder="45000" />
               <div class="row" style="margin-top:12px;">
                 <button class="btn primary" type="button" onclick="saveStudent()">Save Student</button>
                 <button class="btn mint" type="button" onclick="exportCSV()">Export CSV</button>
@@ -374,7 +374,7 @@
               <label>Day</label><select id="ttDay"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option></select>
               <label>Slot</label><input id="ttTime" placeholder="09:00 - 10:00" />
               <label>Subject</label><input id="ttSub" placeholder="DSA in C++" />
-              <label>Room / Faculty</label><input id="ttRoom" placeholder="34-302 • Prof. Verma" />
+              <label>Room / Faculty</label><input id="ttRoom" placeholder="34-302 � Prof. Verma" />
               <button class="btn primary" style="margin-top:12px;" onclick="addSlot()">Add Slot</button>
             </div>
             <div class="card"><h3 style="margin-top:0;">Weekly Timetable</h3><div class="table-wrap"><table><thead><tr><th>Day</th><th>Slot</th><th>Subject</th><th>Room</th><th>Del</th></tr></thead><tbody id="ttRows"></tbody></table></div></div>
@@ -472,7 +472,7 @@
     };
 
     const seedStudents = [
-      {reg:'12414576',name:'Sana Singh',dept:'B.Tech',cgpa:9.2,att:94,feeAmt:48000,feeStatus:'Paid'},
+      {reg:'12414576',name:'Shana Singh',dept:'B.Tech',cgpa:9.2,att:94,feeAmt:48000,feeStatus:'Paid'},
       {reg:'12414577',name:'Neha Kumari',dept:'BCA',cgpa:8.5,att:72,feeAmt:32000,feeStatus:'Paid'},
       {reg:'12414578',name:'Rohan Das',dept:'MCA',cgpa:9.0,att:91,feeAmt:40000,feeStatus:'Pending'},
       {reg:'12414579',name:'Ananya Verma',dept:'MSc',cgpa:8.8,att:86,feeAmt:35000,feeStatus:'Paid'},
@@ -614,8 +614,8 @@
       const canSkip = Math.floor((att / 0.75) - tot);
       const need = Math.max(0, Math.ceil((0.75 * tot - att) / 0.25));
       document.getElementById('bunkResult').textContent = canSkip >= 0
-        ? `Current: ${pct}% — You can safely skip ${canSkip} class(es).`
-        : `Current: ${pct}% — Attend ${need} more class(es) to reach 75%.`;
+        ? `Current: ${pct}% � You can safely skip ${canSkip} class(es).`
+        : `Current: ${pct}% � Attend ${need} more class(es) to reach 75%.`;
     }
 
     function addSlot() {
@@ -685,7 +685,7 @@
       personalBanner.innerHTML = `<div><h2 style="margin:0;">${active.name} (${active.reg})</h2><div style="color:var(--muted);font-size:13px;">Department: ${active.dept}</div></div><span class="badge ok">Active</span>`;
       k1Val.textContent = Number(active.cgpa).toFixed(2);
       k2Val.textContent = `${active.att}%`;
-      k3Val.textContent = `₹${Number(active.feeAmt).toLocaleString('en-IN')}`;
+      k3Val.textContent = `?${Number(active.feeAmt).toLocaleString('en-IN')}`;
       k4Val.textContent = active.feeStatus;
 
       cgpaChart.innerHTML = DEPTS.map(d => {
@@ -700,7 +700,7 @@
       }).join('');
 
       const risks = stus.filter(s => Number(s.att) < 75);
-      riskList.innerHTML = risks.length ? risks.map(s => `<div class="msg"><b>${s.name}</b> (${s.reg}) — ${s.att}%</div>`).join('') : '<div style="color:var(--muted);">No students below 75%.</div>';
+      riskList.innerHTML = risks.length ? risks.map(s => `<div class="msg"><b>${s.name}</b> (${s.reg}) � ${s.att}%</div>`).join('') : '<div style="color:var(--muted);">No students below 75%.</div>';
 
       const msgs = load(MSG_KEY, []);
       const msgHtml = msgs.map(m => `<div class="msg ${m.pinned ? 'pinned' : ''}"><b>${m.title}</b> <span style="color:var(--muted);font-size:11px;">[${m.dept}]</span><div style="font-size:13px;margin-top:4px;">${m.body}</div></div>`).join('');
@@ -712,7 +712,7 @@
       const filtered = stus.filter(s => (df === 'ALL' || s.dept === df) && (!q || s.reg.includes(q) || s.name.toLowerCase().includes(q) || s.dept.toLowerCase().includes(q)));
       stuRows.innerHTML = filtered.map(s => `<tr class="stu-row" onclick="regNo.value='${s.reg}';stuName.value='${s.name}';stuDept.value='${s.dept}';stuCgpa.value='${s.cgpa}';stuAtt.value='${s.att}';stuFeeAmt.value='${s.feeAmt}';stuFeeStatus.value='${s.feeStatus}';"><td>${s.reg}</td><td>${s.name}</td><td>${s.dept}</td><td>${s.cgpa}</td><td><span class="badge ${s.att>=75?'ok':'risk'}">${s.att}%</span></td><td>${s.feeStatus}</td></tr>`).join('');
 
-      feeRows.innerHTML = stus.map(s => `<tr><td>${s.reg}</td><td>${s.name}</td><td>₹${s.feeAmt}</td><td><span class="badge ${s.feeStatus==='Paid'?'ok':'warn'}">${s.feeStatus}</span></td><td><button class="btn" onclick="toggleFee('${s.reg}')">Toggle</button></td></tr>`).join('');
+      feeRows.innerHTML = stus.map(s => `<tr><td>${s.reg}</td><td>${s.name}</td><td>?${s.feeAmt}</td><td><span class="badge ${s.feeStatus==='Paid'?'ok':'warn'}">${s.feeStatus}</span></td><td><button class="btn" onclick="toggleFee('${s.reg}')">Toggle</button></td></tr>`).join('');
       leaveList.innerHTML = load(LV_KEY, []).map(l => `<div class="msg"><b>${l.reg}</b>: ${l.reason}</div>`).join('');
 
       const tt = load(TT_KEY, []);
@@ -731,5 +731,252 @@
     if (savedCreds) { userId.value = savedCreds.id || ''; password.value = savedCreds.pass || ''; saveCredsCheck.checked = true; }
     updateTimerDisplay();
   </script>
+<section id="cfpAcademicsHub" style="max-width:1280px;margin:24px auto;padding:20px;border-radius:16px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,0.2);font-family:system-ui,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px;">
+    <div>
+      <h2 style="margin:0;font-size:20px;color:#fff;">Academic Analytics, Timetable & Result Hub</h2>
+      <p style="margin:4px 0 0;font-size:13px;color:#94a3b8;">Student: Shana Singh (12414576) � Mon�Fri Schedule � Subject Grades & CGPA</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <select id="cfpYearFilter" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;">
+        <option value="ALL">All Years</option>
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+      </select>
+      <select id="cfpStudentSelect" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;"></select>
+    </div>
+  </div>
+
+  <div id="cfpSummaryCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px;"></div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:22px;">
+    <div style="background:#1e293b;padding:16px;border-radius:12px;">
+      <h3 style="margin:0 0 10px;font-size:15px;">Student Score Comparison (Topper vs Lowest)</h3>
+      <canvas id="cfpStudentChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
+    </div>
+    <div style="background:#1e293b;padding:16px;border-radius:12px;">
+      <h3 style="margin:0 0 10px;font-size:15px;">Subject-wise Result (%)</h3>
+      <canvas id="cfpSubjectChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
+    </div>
+  </div>
+
+  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;">
+    <h3 style="margin:0 0 10px;font-size:15px;">Year-wise Student Performance Overview</h3>
+    <canvas id="cfpYearChart" width="1040" height="190" style="width:100%;height:auto;"></canvas>
+  </div>
+
+  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;overflow-x:auto;">
+    <h3 style="margin:0 0 10px;font-size:15px;">Result Section � Subject-wise Marks, Grade & CGPA</h3>
+    <table id="cfpResultTable" style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead>
+        <tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;">
+          <th style="padding:8px;">Subject</th>
+          <th style="padding:8px;">Marks</th>
+          <th style="padding:8px;">Grade</th>
+          <th style="padding:8px;">Grade Point</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div style="background:#1e293b;padding:16px;border-radius:12px;overflow-x:auto;">
+    <h3 style="margin:0 0 10px;font-size:15px;">All Students Timetable (Monday � Friday)</h3>
+    <table id="cfpTimetableTable" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead>
+        <tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;">
+          <th style="padding:8px;">Day</th>
+          <th style="padding:8px;">09:00�10:00</th>
+          <th style="padding:8px;">10:15�11:15</th>
+          <th style="padding:8px;">11:30�12:30</th>
+          <th style="padding:8px;">02:00�03:00</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="cfpAcademicsHub" style="max-width:1280px;margin:24px auto;padding:20px;border-radius:16px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,0.2);font-family:system-ui,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px;">
+    <div>
+      <h2 style="margin:0;font-size:20px;color:#fff;">Academic Analytics, Timetable & Result Hub</h2>
+      <p style="margin:4px 0 0;font-size:13px;color:#94a3b8;">Student: Shana Singh (12414576) • Mon–Fri Schedule • Subject Grades & CGPA</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <select id="cfpYearFilter" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;">
+        <option value="ALL">All Years</option>
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+      </select>
+      <select id="cfpStudentSelect" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;"></select>
+    </div>
+  </div>
+  <div id="cfpSummaryCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px;"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:22px;">
+    <div style="background:#1e293b;padding:16px;border-radius:12px;">
+      <h3 style="margin:0 0 10px;font-size:15px;">Student Score Comparison (Topper vs Lowest)</h3>
+      <canvas id="cfpStudentChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
+    </div>
+    <div style="background:#1e293b;padding:16px;border-radius:12px;">
+      <h3 style="margin:0 0 10px;font-size:15px;">Subject-wise Result (%)</h3>
+      <canvas id="cfpSubjectChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
+    </div>
+  </div>
+  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;">
+    <h3 style="margin:0 0 10px;font-size:15px;">Year-wise Student Performance Overview</h3>
+    <canvas id="cfpYearChart" width="1040" height="190" style="width:100%;height:auto;"></canvas>
+  </div>
+  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;overflow-x:auto;">
+    <h3 style="margin:0 0 10px;font-size:15px;">Result Section — Subject-wise Marks, Grade & CGPA</h3>
+    <table id="cfpResultTable" style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead><tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;"><th style="padding:8px;">Subject</th><th style="padding:8px;">Marks</th><th style="padding:8px;">Grade</th><th style="padding:8px;">Grade Point</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div style="background:#1e293b;padding:16px;border-radius:12px;overflow-x:auto;">
+    <h3 style="margin:0 0 10px;font-size:15px;">All Students Timetable (Monday – Friday)</h3>
+    <table id="cfpTimetableTable" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead><tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;"><th style="padding:8px;">Day</th><th style="padding:8px;">09:00–10:00</th><th style="padding:8px;">10:15–11:15</th><th style="padding:8px;">11:30–12:30</th><th style="padding:8px;">02:00–03:00</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+<section id="cfpAcademicsHub" style="max-width:1280px;margin:24px auto;padding:20px;border-radius:16px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,0.2);font-family:system-ui,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px;">
+    <div>
+      <h2 style="margin:0;font-size:20px;color:#fff;">Academic Analytics, Timetable & Result Hub</h2>
+      <p style="margin:4px 0 0;font-size:13px;color:#94a3b8;">Student: Shana Singh (12414576) • Mon–Fri Schedule • Subject Grades & CGPA</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <select id="cfpYearFilter" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;">
+        <option value="ALL">All Years</option>
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+      </select>
+      <select id="cfpStudentSelect" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;"></select>
+    </div>
+  </div>
+  <div id="cfpSummaryCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px;"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:22px;">
+    <div style="background:#1e293b;padding:16px;border-radius:12px;">
+      <h3 style="margin:0 0 10px;font-size:15px;">Student Score Comparison (Topper vs Lowest)</h3>
+      <canvas id="cfpStudentChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
+    </div>
+    <div style="background:#1e293b;padding:16px;border-radius:12px;">
+      <h3 style="margin:0 0 10px;font-size:15px;">Subject-wise Result (%)</h3>
+      <canvas id="cfpSubjectChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
+    </div>
+  </div>
+  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;">
+    <h3 style="margin:0 0 10px;font-size:15px;">Year-wise Student Performance Overview</h3>
+    <canvas id="cfpYearChart" width="1040" height="190" style="width:100%;height:auto;"></canvas>
+  </div>
+  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;overflow-x:auto;">
+    <h3 style="margin:0 0 10px;font-size:15px;">Result Section — Subject-wise Marks, Grade & CGPA</h3>
+    <table id="cfpResultTable" style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead><tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;"><th style="padding:8px;">Subject</th><th style="padding:8px;">Marks</th><th style="padding:8px;">Grade</th><th style="padding:8px;">Grade Point</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div style="background:#1e293b;padding:16px;border-radius:12px;overflow-x:auto;">
+    <h3 style="margin:0 0 10px;font-size:15px;">All Students Timetable (Monday – Friday)</h3>
+    <table id="cfpTimetableTable" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead><tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;"><th style="padding:8px;">Day</th><th style="padding:8px;">09:00–10:00</th><th style="padding:8px;">10:15–11:15</th><th style="padding:8px;">11:30–12:30</th><th style="padding:8px;">02:00–03:00</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+<script>
+(function(){
+  const capSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>';
+  function applyStudentAvatar(){
+    const regEl = Array.from(document.querySelectorAll('span,div,p,button')).find(el => el.children.length === 0 && /^\d{7,10}$/.test(el.textContent.trim()));
+    if(!regEl) return;
+    const reg = regEl.textContent.trim();
+    const pill = regEl.parentElement;
+    if(!pill) return;
+    const badge = Array.from(pill.querySelectorAll('div,span')).find(el => el !== regEl && el.children.length === 0 && el.textContent.trim().length <= 2);
+    if(!badge) return;
+    const photo = localStorage.getItem('student_photo_' + reg) || localStorage.getItem('studentPhoto') || localStorage.getItem('userPhoto');
+    badge.style.overflow = 'hidden'; badge.style.display = 'flex'; badge.style.alignItems = 'center'; badge.style.justifyContent = 'center';
+    badge.innerHTML = photo ? '<img src="' + photo + '" alt="Student" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' : capSVG;
+  }
+  setInterval(applyStudentAvatar, 800);
+
+  const students = [
+    { reg:'12414576', name:'Shana Singh', year:'3rd Year', dept:'B.Tech', marks:{DSA:94,OS:91,DBMS:92,CN:89,AI:95} },
+    { reg:'12414577', name:'Aarav Mehta', year:'3rd Year', dept:'B.Tech', marks:{DSA:97,OS:95,DBMS:96,CN:94,AI:98} },
+    { reg:'12414578', name:'Riya Verma', year:'2nd Year', dept:'BCA', marks:{DSA:78,OS:74,DBMS:80,CN:72,AI:76} },
+    { reg:'12414579', name:'Kabir Sharma', year:'1st Year', dept:'B.Tech', marks:{DSA:58,OS:62,DBMS:55,CN:60,AI:63} },
+    { reg:'12414580', name:'Neha Kumari', year:'4th Year', dept:'B.Tech', marks:{DSA:88,OS:86,DBMS:90,CN:85,AI:89} }
+  ];
+  const timetable = {
+    '1st Year': [['Monday','Programming C','Maths I','Digital Logic','Workshop'],['Tuesday','Maths I','Programming C','Communication','Lab I'],['Wednesday','Digital Logic','Physics','Programming C','Library'],['Thursday','Physics','Maths I','Workshop','Sports'],['Friday','Communication','Lab I','Seminar','Review']],
+    '2nd Year': [['Monday','OOP Java','DBMS','Discrete Math','SQL Lab'],['Tuesday','DBMS','OS Basics','OOP Java','Tutorial'],['Wednesday','Discrete Math','Web Dev','DBMS','Lab II'],['Thursday','OS Basics','OOP Java','Aptitude','Club'],['Friday','Web Dev','Lab II','Mock Test','Mentoring']],
+    '3rd Year': [['Monday','DSA C++','OS','DBMS','DSA Lab'],['Tuesday','CN','AI & ML','DSA C++','Project'],['Wednesday','DBMS','DSA C++','CN','Cloud Lab'],['Thursday','AI & ML','OS','Elective','Seminar'],['Friday','Mock Interview','CN','Lab Review','Coding Club']],
+    '4th Year': [['Monday','Distributed Sys','AI Ethics','Capstone','Lab'],['Tuesday','Capstone','Cloud Arch','Elective','Placement'],['Wednesday','AI Ethics','Distributed Sys','Review','Tech Talk'],['Thursday','Placement','Capstone','Cloud Arch','Demo'],['Friday','Viva Prep','Internship Sync','Report','Showcase']]
+  };
+  const gradeInfo = m => m>=90?['A+',10]:m>=80?['A',9]:m>=70?['B+',8]:m>=60?['B',7]:['C',6];
+  const avgScore = s => +(Object.values(s.marks).reduce((a,b)=>a+b,0)/Object.values(s.marks).length).toFixed(1);
+  const calcCGPA = s => +(Object.values(s.marks).map(m=>gradeInfo(m)[1]).reduce((a,b)=>a+b,0)/Object.values(s.marks).length).toFixed(2);
+
+  function drawBars(id, labels, values, colors, maxVal){
+    const c = document.getElementById(id); if(!c) return;
+    const ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+    const padL=44,padB=38,padT=20,padR=16,w=c.width-padL-padR,h=c.height-padT-padB,gap=w/labels.length;
+    ctx.strokeStyle='#334155'; ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+h); ctx.lineTo(padL+w,padT+h); ctx.stroke();
+    labels.forEach((lbl,i)=>{
+      const val=values[i], bh=(val/maxVal)*h, x=padL+i*gap+gap*0.18, bw=Math.max(18,gap*0.64), y=padT+h-bh;
+      ctx.fillStyle=colors[i%colors.length]; ctx.fillRect(x,y,bw,bh);
+      ctx.fillStyle='#e2e8f0'; ctx.font='11px system-ui'; ctx.textAlign='center'; ctx.fillText(val,x+bw/2,y-5);
+      ctx.fillStyle='#94a3b8'; ctx.fillText(lbl.slice(0,11),x+bw/2,padT+h+16);
+    });
+  }
+
+  const yearSel = document.getElementById('cfpYearFilter');
+  const stuSel = document.getElementById('cfpStudentSelect');
+  function populateStudents(){
+    const yr = yearSel.value;
+    const list = yr==='ALL' ? students : students.filter(s=>s.year===yr);
+    stuSel.innerHTML = list.map(s=>`<option value="${s.reg}">${s.name} (${s.reg} • ${s.year})</option>`).join('');
+    stuSel.value = list.some(s=>s.reg==='12414576') ? '12414576' : (list[0]?.reg || '12414576');
+    renderAll();
+  }
+  function renderAll(){
+    const yr = yearSel.value;
+    const sorted = [...students].sort((a,b)=>avgScore(b)-avgScore(a));
+    const topper = sorted[0], lowest = sorted[sorted.length-1];
+    const cur = students.find(s=>s.reg===stuSel.value) || students[0];
+    const curAvg = avgScore(cur), curCGPA = calcCGPA(cur);
+    const overall = curAvg>=90?'Outstanding':curAvg>=75?'Good':'Needs Improvement';
+    document.getElementById('cfpSummaryCards').innerHTML = `
+      <div style="background:#1e293b;padding:14px;border-radius:12px;"><div style="color:#94a3b8;font-size:12px;">Selected Student</div><div style="font-size:17px;font-weight:700;">${cur.name}</div><div style="font-size:12px;color:#38bdf8;">${cur.year} • ${cur.dept}</div></div>
+      <div style="background:#1e293b;padding:14px;border-radius:12px;"><div style="color:#94a3b8;font-size:12px;">CGPA & Overall</div><div style="font-size:17px;font-weight:700;">${curCGPA} / 10</div><div style="font-size:12px;color:#4ade80;">${overall} (${curAvg}%)</div></div>
+      <div style="background:#1e293b;padding:14px;border-radius:12px;"><div style="color:#94a3b8;font-size:12px;">Topper</div><div style="font-size:17px;font-weight:700;">${topper.name}</div><div style="font-size:12px;color:#facc15;">${avgScore(topper)}% • ${topper.year}</div></div>
+      <div style="background:#1e293b;padding:14px;border-radius:12px;"><div style="color:#94a3b8;font-size:12px;">Lowest Result</div><div style="font-size:17px;font-weight:700;">${lowest.name}</div><div style="font-size:12px;color:#f87171;">${avgScore(lowest)}% • ${lowest.year}</div></div>`;
+    document.querySelector('#cfpResultTable tbody').innerHTML = Object.entries(cur.marks).map(([sub,m])=>{
+      const [g,gp] = gradeInfo(m);
+      return `<tr style="border-bottom:1px solid #334155;"><td style="padding:8px;">${sub}</td><td style="padding:8px;">${m}/100</td><td style="padding:8px;">${g}</td><td style="padding:8px;">${gp}</td></tr>`;
+    }).join('');
+    const rows = timetable[yr==='ALL'?cur.year:yr] || timetable['3rd Year'];
+    document.querySelector('#cfpTimetableTable tbody').innerHTML = rows.map(r=>`<tr style="border-bottom:1px solid #334155;"><td style="padding:8px;font-weight:600;">${r[0]}</td><td style="padding:8px;">${r[1]}</td><td style="padding:8px;">${r[2]}</td><td style="padding:8px;">${r[3]}</td><td style="padding:8px;">${r[4]}</td></tr>`).join('');
+    drawBars('cfpStudentChart', sorted.map(s=>s.name.split(' ')[0]), sorted.map(avgScore), ['#22c55e','#38bdf8','#a78bfa','#f59e0b','#ef4444'], 100);
+    const subs = Object.keys(cur.marks);
+    drawBars('cfpSubjectChart', subs, subs.map(k=>cur.marks[k]), ['#6366f1','#06b6d4','#10b981','#f59e0b','#ec4899'], 100);
+    const years = ['1st Year','2nd Year','3rd Year','4th Year'];
+    drawBars('cfpYearChart', years, years.map(y=>{const a=students.filter(s=>s.year===y);return a.length?+(a.reduce((x,b)=>x+avgScore(b),0)/a.length).toFixed(1):0;}), ['#3b82f6','#8b5cf6','#14b8a6','#eab308'], 100);
+  }
+  yearSel.addEventListener('change', populateStudents);
+  stuSel.addEventListener('change', renderAll);
+  populateStudents();
+})();
+</script>
 </body>
 </html>
