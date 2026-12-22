@@ -3,980 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusFlow Pro</title>
+  <title>CampusFlow — Login</title>
   <style>
     * { box-sizing: border-box; }
-    :root {
-      --bg: #0b1020;
-      --bg-2: #0f172a;
-      --surface: #131c31;
-      --surface-2: #18233d;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
-      --gold: #eab308;
-      --mint: #10b981;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --ring: rgba(56, 189, 248, 0.22);
-      --logo-primary: #4f46e5;
-      --logo-secondary: #06b6d4;
-      --logo-accent: #eab308;
-    }
-    body.theme-emerald {
-      --accent: #10b981;
-      --accent-2: #0d9488;
-      --ring: rgba(16, 185, 129, 0.22);
-      --logo-primary: #0f766e;
-      --logo-secondary: #10b981;
-      --logo-accent: #eab308;
-    }
-    body.theme-rose {
-      --accent: #f43f5e;
-      --accent-2: #8b5cf6;
-      --ring: rgba(244, 63, 94, 0.22);
-      --logo-primary: #7c3aed;
-      --logo-secondary: #f43f5e;
-      --logo-accent: #fbbf24;
-    }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--text);
       min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #f8fafc;
       background:
-        radial-gradient(circle at 15% 12%, rgba(99, 102, 241, 0.14), transparent 42%),
-        radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.10), transparent 44%),
-        var(--bg);
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.16), transparent 45%),
+        #0b0d1e;
     }
-    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 28px 20px; }
-    .login-shell {
-      width: 100%; max-width: 980px; display: grid; grid-template-columns: 1.05fr 0.95fr;
-      border-radius: 24px; overflow: hidden; border: 1px solid var(--border);
-      background: var(--surface); box-shadow: 0 28px 70px rgba(2, 6, 23, 0.68);
+    .card {
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 32px;
+      border-radius: 24px;
+      background: rgba(34, 14, 74, 0.88);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
     }
-    .brand-panel {
-      padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; background: linear-gradient(160deg, rgba(79, 70, 229, 0.16), rgba(6, 182, 212, 0.07)), var(--bg-2);
-      border-right: 1px solid var(--border);
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ffffff 0%, #f472b6 48%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 28px rgba(244, 114, 182, 0.25);
     }
-    .crest-card {
-      background: #f8fafc; color: #0f172a; border-radius: 18px; padding: 16px 20px 13px;
-      width: 100%; max-width: 392px; border: 1.5px solid rgba(79, 70, 229, 0.35);
-      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.38);
+    .subtitle {
+      margin: 10px 0 26px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f1f5f9;
     }
-    .cf-rule { height: 3.5px; border-radius: 3px; background: linear-gradient(90deg, var(--logo-primary), var(--logo-secondary), var(--logo-accent)); }
-    .cf-emblem-body { display: flex; align-items: center; gap: 14px; padding: 12px 2px; text-align: left; }
-    .cf-seal { width: 82px; height: 82px; flex-shrink: 0; }
-    .cf-stack { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
-    .cf-stack-row { display: flex; align-items: center; gap: 8px; }
-    .cf-tile {
-      width: 25px; height: 25px; border-radius: 5px;
-      background: linear-gradient(135deg, var(--logo-primary), var(--logo-secondary));
-      color: #ffffff; font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0;
+    label {
+      display: block;
+      margin: 14px 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
     }
-    .cf-word { font-size: 13.5px; font-weight: 800; letter-spacing: 0.08em; color: #0f172a; }
-    .cf-tagline { text-align: center; font-style: italic; font-size: 11.5px; font-weight: 600; color: #475569; padding-top: 7px; border-top: 1.5px solid rgba(15, 23, 42, 0.14); }
-    .brand-title { margin: 24px 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
-    .brand-title span { background: linear-gradient(90deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .brand-sub { color: var(--muted); font-size: 13.5px; max-width: 325px; line-height: 1.55; margin: 0; }
-    .login-card { padding: 40px 34px; background: var(--surface); display: flex; flex-direction: column; justify-content: center; }
-    .login-heading { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
-    .login-sub { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
-    label { display: block; margin: 12px 0 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
-    input, select, textarea {
-      width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border);
-      background: var(--bg-2); color: var(--text); font-size: 14px; outline: none;
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      background: rgba(25, 11, 56, 0.9);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
-    .field-wrap { position: relative; display: flex; align-items: center; }
-    .field-wrap input { padding-right: 68px; }
-    .eye-btn {
-      position: absolute; right: 8px; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    input:focus {
+      border-color: #67e8f9;
+      box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.16);
     }
-    .check-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--muted); }
-    .check-label { display: inline-flex; align-items: center; gap: 7px; margin: 0; cursor: pointer; color: var(--text); font-weight: 600; }
-    .check-label input { width: auto; margin: 0; accent-color: var(--accent); }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
     .btn {
-      border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; font-size: 13px;
-      font-weight: 700; cursor: pointer; color: var(--text); background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
     }
-    .btn:hover { border-color: var(--accent); }
-    .btn.primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #ffffff; border: none; }
-    .btn.mint { background: var(--mint); color: #052e16; border: none; }
-    .btn.amber { background: var(--amber); color: #1c1917; border: none; }
-    .btn.danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); color: #fda4af; }
-    .link-btn { background: none; border: none; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: underline; }
-    .meta { margin-top: 16px; text-align: center; font-size: 12px; color: var(--muted); }
-    .status { margin-top: 10px; text-align: center; font-size: 12px; font-weight: 700; color: var(--rose); min-height: 18px; }
-    .status.ok-msg { color: var(--mint); }
-    .set-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .shell { display: flex; min-height: 100vh; }
-    .sidebar { width: 260px; padding: 18px 14px; display: flex; flex-direction: column; flex-shrink: 0; background: var(--bg-2); border-right: 1px solid var(--border); }
-    .sb-brand { display: flex; align-items: center; gap: 11px; padding: 6px 8px 16px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-    .mini-logo { width: 40px; height: 40px; border-radius: 11px; background: #f8fafc; padding: 3px; border: 1.5px solid rgba(99, 102, 241, 0.45); flex-shrink: 0; display: grid; place-items: center; }
-    .sb-brand-text { font-size: 18px; font-weight: 800; line-height: 1.15; }
-    .sb-brand-text span { color: var(--accent); }
-    .sb-menu { display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .sb-btn { width: 100%; text-align: left; padding: 10px 14px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
-    .sb-btn:hover { background: rgba(255, 255, 255, 0.04); color: #fff; }
-    .sb-btn.active { background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(56, 189, 248, 0.10)); border-color: rgba(56, 189, 248, 0.45); color: #fff; }
-    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-    .topbar { padding: 13px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .page-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
-    .user-chip { display: inline-flex; align-items: center; gap: 9px; padding: 4px 12px 4px 5px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.4); background: var(--surface); font-size: 12px; font-weight: 700; }
-    .avatar-logo { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
-    .swatch { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); cursor: pointer; }
-    .content { padding: 22px 24px 48px; max-width: 1320px; width: 100%; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
-    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; color: #fff; }
-    .hero-banner { border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; background: linear-gradient(120deg, rgba(79, 70, 229, 0.18), rgba(56, 189, 248, 0.10)); border: 1px solid rgba(99, 102, 241, 0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .bars { display: flex; align-items: flex-end; gap: 10px; height: 200px; padding-top: 18px; }
-    .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
-    .bar { width: 100%; border-radius: 8px 8px 2px 2px; min-height: 8px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
-    .bar-label { font-size: 11px; color: var(--muted); margin-top: 7px; text-align: center; font-weight: 600; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
-    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
-    tr.stu-row { cursor: pointer; }
-    tr.stu-row:hover { background: rgba(255, 255, 255, 0.03); }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
-    .warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .risk { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); display: grid; place-items: start center; padding-top: 12vh; z-index: 60; }
-    .cmd-box { width: 92%; max-width: 520px; background: var(--surface); border: 1px solid var(--accent); border-radius: 16px; padding: 14px; }
-    .cmd-item { padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; font-size: 13px; }
-    .cmd-item:hover { background: rgba(255, 255, 255, 0.06); color: var(--accent); }
-    .msg { background: var(--bg-2); border-left: 3.5px solid var(--accent); border-radius: 11px; padding: 12px 14px; margin-top: 10px; }
-    .msg.pinned { border-left-color: var(--gold); }
-    .timer-big { font-size: 46px; font-weight: 800; color: var(--accent); margin: 12px 0; }
-    .hidden { display: none !important; }
-    @media (max-width: 860px) {
-      .login-shell { grid-template-columns: 1fr; }
-      .brand-panel { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 20px; }
-      .login-card { padding: 28px 22px; }
-      .shell { flex-direction: column; }
-      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
-      .sb-menu { flex-direction: row; flex-wrap: wrap; }
-      .sb-btn { width: auto; }
+    .btn-login {
+      flex: 1;
+      background: linear-gradient(90deg, #f472b6, #a855f7);
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
     }
+    .btn-demo {
+      background: rgba(45, 21, 88, 0.95);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      padding: 13px 18px;
+    }
+    .meta {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .link-row {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #67e8f9;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .set-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 114, 182, 0.25);
+    }
+    .btn-save {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(90deg, #06b6d4, #2563eb);
+    }
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      min-height: 18px;
+      color: #67e8f9;
+    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div id="loginScreen" class="login-wrap">
-    <div class="login-shell">
-      <div class="brand-panel">
-        <div class="crest-card" aria-label="CampusFlow Logo">
-          <div class="cf-rule"></div>
-          <div class="cf-emblem-body">
-            <svg class="cf-seal" viewBox="0 0 100 100" role="img" aria-label="CampusFlow Crest">
-              <defs>
-                <linearGradient id="cfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#4f46e5" />
-                  <stop offset="100%" stop-color="#06b6d4" />
-                </linearGradient>
-              </defs>
-              <circle cx="50" cy="50" r="46" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4" />
-              <circle cx="50" cy="50" r="34" fill="url(#cfGrad)" stroke="#0f172a" stroke-width="1.6" />
-              <polygon points="50,50 64,18 72,22" fill="#eab308" />
-              <polygon points="50,50 80,34 84,43" fill="#0f172a" />
-              <polygon points="50,50 83,58 79,68" fill="#eab308" />
-              <polygon points="50,50 68,81 58,84" fill="#0f172a" />
-              <polygon points="50,50 38,83 28,79" fill="#eab308" />
-              <polygon points="50,50 20,66 17,56" fill="#0f172a" />
-              <circle cx="50" cy="50" r="9" fill="#f8fafc" stroke="#0f172a" stroke-width="2" />
-            </svg>
-            <div class="cf-stack">
-              <div class="cf-stack-row"><span class="cf-tile">C</span><span class="cf-word">AMPUSFLOW</span></div>
-              <div class="cf-stack-row"><span class="cf-tile">U</span><span class="cf-word">NIFIED PORTAL</span></div>
-              <div class="cf-stack-row"><span class="cf-tile">S</span><span class="cf-word">YSTEM PRO</span></div>
-            </div>
-          </div>
-          <div class="cf-tagline">Academic Excellence � Smart ERP</div>
-        </div>
-        <h1 class="brand-title">CampusFlow <span>Pro</span></h1>
-        <p class="brand-sub">Sign in with your Registration Number to open your personal academic workspace.</p>
-      </div>
+  <div class="card">
+    <h1>CampusFlow</h1>
+    <div class="subtitle">Welcome Shana Singh</div>
 
-      <div class="login-card">
-        <h2 class="login-heading">Welcome Back</h2>
-        <p class="login-sub">Enter your credentials to continue</p>
-        <form onsubmit="handleLogin(event)">
-          <label>Registration No / Admin ID</label>
-          <div class="field-wrap">
-            <input id="userId" placeholder="Enter Registration No or ID" required />
-            <button type="button" class="eye-btn" onclick="toggleInputVisibility('userId', this)">Hide</button>
-          </div>
-          <label>Password</label>
-          <div class="field-wrap">
-            <input id="password" type="password" placeholder="Enter password" required />
-            <button type="button" class="eye-btn" onclick="toggleInputVisibility('password', this)">Show</button>
-          </div>
-          <div class="check-row">
-            <label class="check-label"><input type="checkbox" id="saveCredsCheck" /> Save Reg No & Password</label>
-            <button type="button" class="link-btn" onclick="clearSavedCreds()">Clear Saved</button>
-          </div>
-          <div class="row" style="margin-top:18px;">
-            <button class="btn primary" style="flex:1;" type="submit">Login</button>
-            <button class="btn" type="button" onclick="fillDemo()">Demo</button>
-          </div>
-        </form>
-        <div class="meta"><button class="link-btn" type="button" onclick="toggleSetBox()">Set / Change Password</button></div>
-        <div id="setBox" class="set-box hidden">
-          <label>Registration No / ID</label>
-          <div class="field-wrap">
-            <input id="newId" placeholder="Registration No or ID" />
-            <button type="button" class="eye-btn" onclick="toggleInputVisibility('newId', this)">Hide</button>
-          </div>
-          <label>New Password</label>
-          <div class="field-wrap">
-            <input id="newPass" type="password" placeholder="New password" />
-            <button type="button" class="eye-btn" onclick="toggleInputVisibility('newPass', this)">Show</button>
-          </div>
-          <label>Confirm Password</label>
-          <div class="field-wrap">
-            <input id="confirmPass" type="password" placeholder="Confirm password" />
-            <button type="button" class="eye-btn" onclick="toggleInputVisibility('confirmPass', this)">Show</button>
-          </div>
-          <button class="btn mint" style="width:100%;margin-top:10px;" type="button" onclick="saveNewAuth()">Save Password</button>
-        </div>
-        <div class="status" id="statusMsg"></div>
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <label for="userId">User / Student ID</label>
+      <input id="userId" placeholder="admin or SHANA2026" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" required />
+
+      <div class="actions">
+        <button class="btn btn-login" type="submit">Login</button>
+        <button class="btn btn-demo" type="button" onclick="fillDemo()">Fill Demo</button>
       </div>
+    </form>
+
+    <div class="meta" id="credHint">ID: <strong>admin</strong> (or <strong>SHANA2026</strong>) | Password: <strong>campusflow</strong></div>
+
+    <div class="link-row">
+      <button class="link-btn" type="button" onclick="toggleSetBox()">Set / Change Password</button>
     </div>
-  </div>
 
-  <div id="appScreen" class="shell hidden">
-    <aside class="sidebar">
-      <div class="sb-brand">
-        <div class="mini-logo">
-          <svg viewBox="0 0 100 100" width="32" height="32" aria-label="CampusFlow Logo">
-            <circle cx="50" cy="50" r="44" fill="#4f46e5" stroke="#0f172a" stroke-width="5" />
-            <polygon points="50,50 66,14 76,20" fill="#eab308" />
-            <polygon points="50,50 86,36 89,47" fill="#06b6d4" />
-            <polygon points="50,50 82,68 72,78" fill="#eab308" />
-            <circle cx="50" cy="50" r="11" fill="#f8fafc" stroke="#0f172a" stroke-width="4" />
-          </svg>
-        </div>
-        <div class="sb-brand-text">CampusFlow<br><span>Pro</span></div>
-      </div>
-      <div class="sb-menu">
-        <button class="sb-btn" data-tab="dashboard" onclick="showTab('dashboard')">My Dashboard</button>
-        <button class="sb-btn" data-tab="students" onclick="showTab('students')">Student Directory</button>
-        <button class="sb-btn" data-tab="bunk" onclick="showTab('bunk')">Attendance Planner</button>
-        <button class="sb-btn" data-tab="timetable" onclick="showTab('timetable')">Timetable</button>
-        <button class="sb-btn" data-tab="cgpa" onclick="showTab('cgpa')">CGPA Simulator</button>
-        <button class="sb-btn" data-tab="focus" onclick="showTab('focus')">Study Timer</button>
-        <button class="sb-btn" data-tab="fees" onclick="showTab('fees')">Fees & Leaves</button>
-        <button class="sb-btn" data-tab="broadcast" onclick="showTab('broadcast')">Notices & Inbox</button>
-        <button class="sb-btn" data-tab="security" onclick="showTab('security')">Password</button>
-      </div>
-      <button class="btn danger" style="margin-top:12px;" onclick="logout()">Sign Out</button>
-    </aside>
+    <div class="set-box hidden" id="setBox">
+      <label for="newId">New User / Student ID</label>
+      <input id="newId" placeholder="admin or SHANA2026" />
 
-    <div class="main">
-      <header class="topbar">
-        <div class="page-title">
-          <div class="mini-logo" style="width:32px;height:32px;border-radius:9px;">
-            <svg viewBox="0 0 100 100" width="24" height="24">
-              <circle cx="50" cy="50" r="44" fill="#4f46e5" stroke="#0f172a" stroke-width="6" />
-              <circle cx="50" cy="50" r="14" fill="#eab308" stroke="#0f172a" stroke-width="5" />
-            </svg>
-          </div>
-          <span id="pageTitle">My Dashboard</span>
-        </div>
-        <div class="row">
-          <select id="adminSwitchStu" class="hidden" style="width:auto;padding:6px 10px;font-size:12px;" onchange="adminPreviewStudent(this.value)"></select>
-          <button class="btn" onclick="openCmd()">Search (Ctrl+K)</button>
-          <span class="swatch" title="Indigo Cyan" style="background:linear-gradient(135deg,#4f46e5,#38bdf8);" onclick="setTheme('')"></span>
-          <span class="swatch" title="Emerald Teal" style="background:linear-gradient(135deg,#0f766e,#10b981);" onclick="setTheme('theme-emerald')"></span>
-          <span class="swatch" title="Violet Rose" style="background:linear-gradient(135deg,#7c3aed,#f43f5e);" onclick="setTheme('theme-rose')"></span>
-          <span class="user-chip">
-            <span class="avatar-logo" id="userAvatar">SS</span>
-            <span id="userBadge">12414576</span>
-          </span>
-        </div>
-      </header>
+      <label for="newPass">New Password</label>
+      <input id="newPass" type="password" placeholder="Enter new password" />
 
-      <main class="content">
-        <section id="dashboard">
-          <div class="hero-banner" id="personalBanner"></div>
-          <div class="grid-4">
-            <div class="card"><div class="kpi-label">CGPA</div><div class="kpi-val" id="k1Val">0.00</div></div>
-            <div class="card"><div class="kpi-label">Attendance</div><div class="kpi-val" id="k2Val">0%</div></div>
-            <div class="card"><div class="kpi-label">Fee Paid</div><div class="kpi-val" id="k3Val">?0</div></div>
-            <div class="card"><div class="kpi-label">Fee Status</div><div class="kpi-val" id="k4Val">Paid</div></div>
-          </div>
-          <div class="grid-2">
-            <div class="card"><h3 style="margin-top:0;">Department CGPA</h3><div class="bars" id="cgpaChart"></div></div>
-            <div class="card"><h3 style="margin-top:0;">Department Strength</h3><div class="bars" id="deptChart"></div></div>
-          </div>
-          <div class="grid-2">
-            <div class="card"><h3 style="margin-top:0;">Attendance Risk (less than 75%)</h3><div id="riskList"></div></div>
-            <div class="card"><h3 style="margin-top:0;">Notices</h3><div id="dashNotices"></div></div>
-          </div>
-        </section>
+      <label for="confirmPass">Confirm New Password</label>
+      <input id="confirmPass" type="password" placeholder="Re-enter new password" />
 
-        <section id="students" class="hidden">
-          <div class="grid-2">
-            <div class="card" id="stuFormCard">
-              <h3 style="margin-top:0;">Add / Update Student</h3>
-              <label>Registration No</label><input id="regNo" placeholder="12414583" />
-              <label>Name</label><input id="stuName" placeholder="Full Name" />
-              <div class="grid-2" style="gap:10px;">
-                <div><label>Department</label><select id="stuDept"></select></div>
-                <div><label>Fee Status</label><select id="stuFeeStatus"><option>Paid</option><option>Pending</option></select></div>
-              </div>
-              <div class="grid-2" style="gap:10px;">
-                <div><label>CGPA</label><input id="stuCgpa" type="number" step="0.01" min="0" max="10" placeholder="8.9" /></div>
-                <div><label>Attendance %</label><input id="stuAtt" type="number" min="0" max="100" placeholder="90" /></div>
-              </div>
-              <label>Fee Paid (?)</label><input id="stuFeeAmt" type="number" min="0" placeholder="45000" />
-              <div class="row" style="margin-top:12px;">
-                <button class="btn primary" type="button" onclick="saveStudent()">Save Student</button>
-                <button class="btn mint" type="button" onclick="exportCSV()">Export CSV</button>
-              </div>
-            </div>
-            <div class="card">
-              <h3 style="margin-top:0;">Students & Lookup</h3>
-              <input id="searchBox" placeholder="Search Reg No, Name, Dept..." oninput="renderAll()" style="margin-bottom:8px;" />
-              <select id="filterDept" onchange="renderAll()"></select>
-              <div class="table-wrap">
-                <table><thead><tr><th>Reg</th><th>Name</th><th>Dept</th><th>CGPA</th><th>Att%</th><th>Fee</th></tr></thead><tbody id="stuRows"></tbody></table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="bunk" class="hidden">
-          <div class="card" style="max-width:560px;">
-            <h3 style="margin-top:0;">Attendance / Bunk Calculator (75% Target)</h3>
-            <div class="grid-2" style="gap:12px;">
-              <div><label>Attended</label><input id="bAtt" type="number" min="0" value="32" oninput="calcBunk()" /></div>
-              <div><label>Total Classes</label><input id="bTot" type="number" min="1" value="40" oninput="calcBunk()" /></div>
-            </div>
-            <div class="msg" id="bunkResult" style="margin-top:14px;"></div>
-          </div>
-        </section>
-
-        <section id="timetable" class="hidden">
-          <div class="grid-2">
-            <div class="card">
-              <h3 style="margin-top:0;">Add Class</h3>
-              <label>Day</label><select id="ttDay"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option></select>
-              <label>Slot</label><input id="ttTime" placeholder="09:00 - 10:00" />
-              <label>Subject</label><input id="ttSub" placeholder="DSA in C++" />
-              <label>Room / Faculty</label><input id="ttRoom" placeholder="34-302 � Prof. Verma" />
-              <button class="btn primary" style="margin-top:12px;" onclick="addSlot()">Add Slot</button>
-            </div>
-            <div class="card"><h3 style="margin-top:0;">Weekly Timetable</h3><div class="table-wrap"><table><thead><tr><th>Day</th><th>Slot</th><th>Subject</th><th>Room</th><th>Del</th></tr></thead><tbody id="ttRows"></tbody></table></div></div>
-          </div>
-        </section>
-
-        <section id="cgpa" class="hidden">
-          <div class="grid-2">
-            <div class="card">
-              <h3 style="margin-top:0;">Add Course</h3>
-              <label>Course</label><input id="cName" placeholder="Operating Systems" />
-              <label>Credits</label><input id="cCred" type="number" min="1" max="10" value="4" />
-              <label>Grade Point</label><input id="cGrade" type="number" step="0.5" min="0" max="10" value="9" />
-              <button class="btn mint" style="margin-top:12px;" onclick="addCourse()">Add</button>
-            </div>
-            <div class="card"><h3 style="margin-top:0;">Live SGPA: <span id="sgpaVal" style="color:var(--accent);">0.00</span></h3><div class="table-wrap"><table><thead><tr><th>Course</th><th>Credits</th><th>Grade</th><th>Del</th></tr></thead><tbody id="courseRows"></tbody></table></div></div>
-          </div>
-        </section>
-
-        <section id="focus" class="hidden">
-          <div class="card" style="max-width:460px;text-align:center;">
-            <h3 style="margin-top:0;">Study Timer</h3>
-            <div class="timer-big" id="timerDisplay">25:00</div>
-            <div class="row" style="justify-content:center;">
-              <button class="btn primary" onclick="startTimer()">Start</button>
-              <button class="btn amber" onclick="pauseTimer()">Pause</button>
-              <button class="btn" onclick="resetTimer()">Reset</button>
-            </div>
-          </div>
-        </section>
-
-        <section id="fees" class="hidden">
-          <div class="grid-2">
-            <div class="card"><h3 style="margin-top:0;">Fee Desk</h3><div class="table-wrap"><table><thead><tr><th>Reg</th><th>Name</th><th>Fee</th><th>Status</th><th>Toggle</th></tr></thead><tbody id="feeRows"></tbody></table></div></div>
-            <div class="card">
-              <h3 style="margin-top:0;">Duty Leave / Gate Pass</h3>
-              <input id="lReg" placeholder="Reg No" />
-              <input id="lReason" placeholder="Reason" style="margin-top:8px;" />
-              <button class="btn amber" style="margin-top:10px;" onclick="addLeave()">Submit</button>
-              <div id="leaveList" style="margin-top:10px;"></div>
-            </div>
-          </div>
-        </section>
-
-        <section id="broadcast" class="hidden">
-          <div class="grid-2">
-            <div class="card">
-              <h3 style="margin-top:0;">AI Notice Drafter</h3>
-              <select id="nDept"></select>
-              <input id="nTopic" placeholder="Topic" style="margin-top:8px;" />
-              <button class="btn" style="margin:10px 0;" onclick="draftNotice()">Draft Notice</button>
-              <textarea id="nBody" rows="4" placeholder="Notice body..."></textarea>
-              <button class="btn primary" style="margin-top:10px;" onclick="sendNotice()">Publish</button>
-            </div>
-            <div class="card"><h3 style="margin-top:0;">Inbox</h3><div id="inbox"></div></div>
-          </div>
-        </section>
-
-        <section id="security" class="hidden">
-          <div class="card" style="max-width:460px;">
-            <h3 style="margin-top:0;">Change Password</h3>
-            <label>Reg No / ID</label><input id="dashId" />
-            <label>New Password</label>
-            <div class="field-wrap">
-              <input id="dashPass" type="password" />
-              <button type="button" class="eye-btn" onclick="toggleInputVisibility('dashPass', this)">Show</button>
-            </div>
-            <label>Confirm Password</label>
-            <div class="field-wrap">
-              <input id="dashPass2" type="password" />
-              <button type="button" class="eye-btn" onclick="toggleInputVisibility('dashPass2', this)">Show</button>
-            </div>
-            <button class="btn primary" style="margin-top:12px;" onclick="saveDashAuth()">Save Password</button>
-            <div class="status ok-msg" id="dashAuthStatus" style="text-align:left;"></div>
-          </div>
-        </section>
-      </main>
+      <button class="btn btn-save" type="button" onclick="saveNewAuth()">Save Password</button>
     </div>
-  </div>
 
-  <div id="cmdModal" class="modal-bg hidden" onclick="if(event.target===this) closeCmd()">
-    <div class="cmd-box">
-      <input id="cmdInput" placeholder="Search tab or student reg no..." oninput="renderCmd()" />
-      <div id="cmdResults" style="margin-top:10px;max-height:260px;overflow-y:auto;"></div>
-    </div>
+    <div class="status" id="statusMsg"></div>
   </div>
 
   <script>
-    const DEPTS = ['B.Tech','BCA','MCA','MSc','Law','PhD','Diploma'];
-    const AUTH_KEY='cf_ums_auth_v5', STU_KEY='cf_ums_stu_v5', MSG_KEY='cf_ums_msg_v5', TT_KEY='cf_ums_tt_v5', CR_KEY='cf_ums_cr_v5', LV_KEY='cf_ums_lv_v5', SAVED_KEY='cf_ums_saved_creds';
-    const TITLES = {
-      dashboard:'My Dashboard', students:'Student Directory', bunk:'Attendance Planner',
-      timetable:'Timetable', cgpa:'CGPA Simulator', focus:'Study Timer',
-      fees:'Fees & Leaves', broadcast:'Notices & Inbox', security:'Password'
-    };
+    const AUTH_KEY = 'campusflow_auth_v1';
+    const defaultAuth = { ids: ['admin', 'SHANA2026'], password: 'campusflow' };
 
-    const seedStudents = [
-      {reg:'12414576',name:'Shana Singh',dept:'B.Tech',cgpa:9.2,att:94,feeAmt:48000,feeStatus:'Paid'},
-      {reg:'12414577',name:'Neha Kumari',dept:'BCA',cgpa:8.5,att:72,feeAmt:32000,feeStatus:'Paid'},
-      {reg:'12414578',name:'Rohan Das',dept:'MCA',cgpa:9.0,att:91,feeAmt:40000,feeStatus:'Pending'},
-      {reg:'12414579',name:'Ananya Verma',dept:'MSc',cgpa:8.8,att:86,feeAmt:35000,feeStatus:'Paid'},
-      {reg:'12414580',name:'Kabir Sharma',dept:'Law',cgpa:8.1,att:70,feeAmt:42000,feeStatus:'Pending'},
-      {reg:'12414581',name:'Priya Nair',dept:'PhD',cgpa:9.5,att:96,feeAmt:25000,feeStatus:'Paid'},
-      {reg:'12414582',name:'Vikram Patel',dept:'Diploma',cgpa:7.9,att:68,feeAmt:22000,feeStatus:'Pending'}
-    ];
-
-    let currentUser = null, previewReg = null, timerSec = 1500, timerRef = null;
-
-    const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } };
-    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-
-    function syncLegacyBridge() {
-      const stus = load(STU_KEY, seedStudents);
-      save('cf_students', stus.map(s => ({ regId: s.reg, name: s.name, dept: s.dept, cgpa: s.cgpa, att: s.att, feeAmt: s.feeAmt, feeStatus: s.feeStatus })));
+    function getAuth() {
+      try {
+        return JSON.parse(localStorage.getItem(AUTH_KEY)) || { ...defaultAuth };
+      } catch {
+        return { ...defaultAuth };
+      }
     }
 
-    function initData() {
-      if (!localStorage.getItem(AUTH_KEY)) save(AUTH_KEY, { id:'admin', pass:'admin123' });
-      if (!localStorage.getItem(STU_KEY)) save(STU_KEY, seedStudents);
-      if (!localStorage.getItem(MSG_KEY)) save(MSG_KEY, [{ dept:'All', title:'Welcome to CampusFlow Pro', body:'Mid-term timetable and attendance reports are live.', pinned:true }]);
-      if (!localStorage.getItem(TT_KEY)) save(TT_KEY, [{ day:'Mon', time:'09:00 - 10:00', sub:'DSA in C++', room:'34-302' }]);
-      if (!localStorage.getItem(CR_KEY)) save(CR_KEY, [{ name:'DSA', cred:4, grade:9.5 }]);
-      if (!localStorage.getItem(LV_KEY)) save(LV_KEY, []);
-      syncLegacyBridge();
+    function renderHint() {
+      const auth = getAuth();
+      const primary = auth.ids[0] || 'admin';
+      const secondary = auth.ids[1] || 'SHANA2026';
+      document.getElementById('credHint').innerHTML =
+        `ID: <strong>${primary}</strong> (or <strong>${secondary}</strong>) | Password: <strong>${auth.password}</strong>`;
+      document.getElementById('newId').value = primary;
     }
 
-    function populateDeptSelects() {
-      const opts = DEPTS.map(d => `<option value="${d}">${d}</option>`).join('');
-      document.getElementById('stuDept').innerHTML = opts;
-      document.getElementById('filterDept').innerHTML = `<option value="ALL">All Departments</option>${opts}`;
-      document.getElementById('nDept').innerHTML = `<option value="All">All</option>${opts}`;
+    function toggleSetBox() {
+      document.getElementById('setBox').classList.toggle('hidden');
+      document.getElementById('statusMsg').textContent = '';
     }
 
-    function toggleInputVisibility(id, btn) {
-      const el = document.getElementById(id);
-      if (el.type === 'password') { el.type = 'text'; btn.textContent = 'Hide'; }
-      else { el.type = 'password'; btn.textContent = 'Show'; }
-    }
-
-    function toggleSetBox() { document.getElementById('setBox').classList.toggle('hidden'); }
     function fillDemo() {
-      document.getElementById('userId').value = '12414576';
-      document.getElementById('password').value = 'student123';
+      const auth = getAuth();
+      document.getElementById('userId').value = auth.ids[0] || 'admin';
+      document.getElementById('password').value = auth.password;
+      document.getElementById('statusMsg').textContent = 'Demo credentials filled.';
     }
 
     function saveNewAuth() {
-      const id = document.getElementById('newId').value.trim();
-      const p1 = document.getElementById('newPass').value;
-      const p2 = document.getElementById('confirmPass').value;
-      const st = document.getElementById('statusMsg');
-      if (!id || !p1) { st.textContent = 'ID and password required.'; st.className = 'status'; return; }
-      if (p1 !== p2) { st.textContent = 'Passwords do not match.'; st.className = 'status'; return; }
-      save(AUTH_KEY, { id, pass: p1 });
-      st.textContent = 'Password updated.'; st.className = 'status ok-msg';
+      const newId = document.getElementById('newId').value.trim();
+      const newPass = document.getElementById('newPass').value;
+      const confirmPass = document.getElementById('confirmPass').value;
+      const status = document.getElementById('statusMsg');
+
+      if (!newId || !newPass) {
+        status.textContent = 'ID aur new password dono bharo.';
+        return;
+      }
+      if (newPass !== confirmPass) {
+        status.textContent = 'Confirm password match nahi kar raha.';
+        return;
+      }
+
+      const current = getAuth();
+      const updatedIds = [newId, ...(current.ids || []).filter(x => x !== newId)].slice(0, 2);
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ ids: updatedIds, password: newPass }));
+
+      document.getElementById('userId').value = newId;
+      document.getElementById('password').value = newPass;
+      document.getElementById('newPass').value = '';
+      document.getElementById('confirmPass').value = '';
+      document.getElementById('setBox').classList.add('hidden');
+      renderHint();
+      status.textContent = `Password updated for ${newId}.`;
     }
 
     function handleLogin(e) {
       e.preventDefault();
       const id = document.getElementById('userId').value.trim();
       const pass = document.getElementById('password').value;
-      const auth = load(AUTH_KEY, { id:'admin', pass:'admin123' });
-      const stus = load(STU_KEY, seedStudents);
-      const isAdmin = id === auth.id && pass === auth.pass;
-      const isStudent = stus.some(s => s.reg === id) && pass.length >= 4;
-      const st = document.getElementById('statusMsg');
-      if (!isAdmin && !isStudent) { st.textContent = 'Invalid credentials.'; st.className = 'status'; return; }
-      if (document.getElementById('saveCredsCheck').checked) save(SAVED_KEY, { id, pass });
-      currentUser = { id, role: isAdmin ? 'admin' : 'student' };
-      previewReg = isStudent ? id : stus[0].reg;
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('appScreen').classList.remove('hidden');
-      document.getElementById('userBadge').textContent = id;
-      document.getElementById('userAvatar').textContent = id.slice(0, 2).toUpperCase();
-      if (isAdmin) {
-        const sel = document.getElementById('adminSwitchStu');
-        sel.classList.remove('hidden');
-        sel.innerHTML = stus.map(s => `<option value="${s.reg}">${s.reg} - ${s.name}</option>`).join('');
+      const auth = getAuth();
+      const status = document.getElementById('statusMsg');
+
+      const validId = auth.ids.some(x => x.toLowerCase() === id.toLowerCase());
+      if (validId && pass === auth.password) {
+        status.textContent = `Login successful — Welcome ${id}!`;
+      } else {
+        status.textContent = 'Invalid ID or password.';
       }
-      showTab('dashboard');
-      renderAll();
     }
 
-    function clearSavedCreds() {
-      localStorage.removeItem(SAVED_KEY);
-      document.getElementById('userId').value = '';
-      document.getElementById('password').value = '';
-      document.getElementById('saveCredsCheck').checked = false;
-    }
-
-    function logout() {
-      currentUser = null;
-      document.getElementById('appScreen').classList.add('hidden');
-      document.getElementById('loginScreen').classList.remove('hidden');
-    }
-
-    function setTheme(cls) { document.body.className = cls; }
-    function adminPreviewStudent(reg) { previewReg = reg; renderAll(); }
-
-    function showTab(tab) {
-      Object.keys(TITLES).forEach(k => document.getElementById(k).classList.toggle('hidden', k !== tab));
-      document.querySelectorAll('.sb-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.getElementById('pageTitle').textContent = TITLES[tab] || 'Dashboard';
-      if (tab === 'bunk') calcBunk();
-    }
-
-    function saveStudent() {
-      const reg = document.getElementById('regNo').value.trim();
-      const name = document.getElementById('stuName').value.trim();
-      const dept = document.getElementById('stuDept').value;
-      const feeStatus = document.getElementById('stuFeeStatus').value;
-      const cgpa = parseFloat(document.getElementById('stuCgpa').value || '0');
-      const att = parseFloat(document.getElementById('stuAtt').value || '0');
-      const feeAmt = parseFloat(document.getElementById('stuFeeAmt').value || '0');
-      if (!reg || !name) return;
-      const list = load(STU_KEY, seedStudents);
-      const idx = list.findIndex(s => s.reg === reg);
-      const row = { reg, name, dept, cgpa, att, feeAmt, feeStatus };
-      if (idx >= 0) list[idx] = row; else list.push(row);
-      save(STU_KEY, list);
-      syncLegacyBridge();
-      renderAll();
-    }
-
-    function exportCSV() {
-      const list = load(STU_KEY, seedStudents);
-      const csv = ['Reg,Name,Dept,CGPA,Attendance,FeeAmt,FeeStatus', ...list.map(s => `${s.reg},${s.name},${s.dept},${s.cgpa},${s.att},${s.feeAmt},${s.feeStatus}`)].join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = 'campusflow_students.csv';
-      a.click();
-    }
-
-    function calcBunk() {
-      const att = Number(document.getElementById('bAtt').value || 0);
-      const tot = Math.max(1, Number(document.getElementById('bTot').value || 1));
-      const pct = ((att / tot) * 100).toFixed(1);
-      const canSkip = Math.floor((att / 0.75) - tot);
-      const need = Math.max(0, Math.ceil((0.75 * tot - att) / 0.25));
-      document.getElementById('bunkResult').textContent = canSkip >= 0
-        ? `Current: ${pct}% � You can safely skip ${canSkip} class(es).`
-        : `Current: ${pct}% � Attend ${need} more class(es) to reach 75%.`;
-    }
-
-    function addSlot() {
-      const list = load(TT_KEY, []);
-      list.push({ day: ttDay.value, time: ttTime.value || '10:00 - 11:00', sub: ttSub.value || 'Lecture', room: ttRoom.value || 'TBD' });
-      save(TT_KEY, list); renderAll();
-    }
-    function delSlot(i) { const list = load(TT_KEY, []); list.splice(i, 1); save(TT_KEY, list); renderAll(); }
-
-    function addCourse() {
-      const list = load(CR_KEY, []);
-      list.push({ name: cName.value || 'Course', cred: Number(cCred.value || 3), grade: Number(cGrade.value || 8) });
-      save(CR_KEY, list); renderAll();
-    }
-    function delCourse(i) { const list = load(CR_KEY, []); list.splice(i, 1); save(CR_KEY, list); renderAll(); }
-
-    function updateTimerDisplay() {
-      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
-      const s = String(timerSec % 60).padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-    }
-    function startTimer() { if (timerRef) return; timerRef = setInterval(() => { if (timerSec > 0) { timerSec--; updateTimerDisplay(); } }, 1000); }
-    function pauseTimer() { clearInterval(timerRef); timerRef = null; }
-    function resetTimer() { pauseTimer(); timerSec = 1500; updateTimerDisplay(); }
-
-    function toggleFee(reg) {
-      const list = load(STU_KEY, seedStudents);
-      const s = list.find(x => x.reg === reg);
-      if (s) { s.feeStatus = s.feeStatus === 'Paid' ? 'Pending' : 'Paid'; save(STU_KEY, list); syncLegacyBridge(); renderAll(); }
-    }
-    function addLeave() {
-      const list = load(LV_KEY, []);
-      list.unshift({ reg: lReg.value || previewReg, reason: lReason.value || 'Duty Leave' });
-      save(LV_KEY, list); renderAll();
-    }
-
-    function draftNotice() {
-      nBody.value = `Department Notice (${nDept.value}): Regarding ${nTopic.value || 'Academic Update'}, students are requested to check their portal before deadline.`;
-    }
-    function sendNotice() {
-      const list = load(MSG_KEY, []);
-      list.unshift({ dept: nDept.value, title: nTopic.value || 'Notice', body: nBody.value || 'Update posted.', pinned: false });
-      save(MSG_KEY, list);
-      save('cf_broadcasts', list.map(m => ({ dept: m.dept, msg: m.body, time: new Date().toISOString() })));
-      nTopic.value = ''; nBody.value = ''; renderAll();
-    }
-
-    function saveDashAuth() {
-      const id = dashId.value.trim(), p1 = dashPass.value, p2 = dashPass2.value;
-      if (!id || !p1 || p1 !== p2) return;
-      save(AUTH_KEY, { id, pass: p1 });
-      document.getElementById('dashAuthStatus').textContent = 'Password updated.';
-    }
-
-    function openCmd() { cmdModal.classList.remove('hidden'); cmdInput.value = ''; renderCmd(); cmdInput.focus(); }
-    function closeCmd() { cmdModal.classList.add('hidden'); }
-    function renderCmd() {
-      const q = cmdInput.value.toLowerCase();
-      const items = Object.entries(TITLES).filter(([k, v]) => v.toLowerCase().includes(q) || k.includes(q));
-      cmdResults.innerHTML = items.map(([k, v]) => `<div class="cmd-item" onclick="showTab('${k}');closeCmd();"><span>${v}</span><span>Tab</span></div>`).join('');
-    }
-    document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); } });
-
-    function renderAll() {
-      const stus = load(STU_KEY, seedStudents);
-      const active = stus.find(s => s.reg === previewReg) || stus[0];
-      personalBanner.innerHTML = `<div><h2 style="margin:0;">${active.name} (${active.reg})</h2><div style="color:var(--muted);font-size:13px;">Department: ${active.dept}</div></div><span class="badge ok">Active</span>`;
-      k1Val.textContent = Number(active.cgpa).toFixed(2);
-      k2Val.textContent = `${active.att}%`;
-      k3Val.textContent = `?${Number(active.feeAmt).toLocaleString('en-IN')}`;
-      k4Val.textContent = active.feeStatus;
-
-      cgpaChart.innerHTML = DEPTS.map(d => {
-        const grp = stus.filter(s => s.dept === d);
-        const avg = grp.length ? grp.reduce((a, b) => a + Number(b.cgpa), 0) / grp.length : 0;
-        return `<div class="bar-wrap"><div class="bar" style="height:${avg * 10}%"></div><div class="bar-label">${d}<br>${avg.toFixed(1)}</div></div>`;
-      }).join('');
-
-      deptChart.innerHTML = DEPTS.map(d => {
-        const cnt = stus.filter(s => s.dept === d).length;
-        return `<div class="bar-wrap"><div class="bar" style="height:${Math.min(100, cnt * 25)}%"></div><div class="bar-label">${d}<br>${cnt}</div></div>`;
-      }).join('');
-
-      const risks = stus.filter(s => Number(s.att) < 75);
-      riskList.innerHTML = risks.length ? risks.map(s => `<div class="msg"><b>${s.name}</b> (${s.reg}) � ${s.att}%</div>`).join('') : '<div style="color:var(--muted);">No students below 75%.</div>';
-
-      const msgs = load(MSG_KEY, []);
-      const msgHtml = msgs.map(m => `<div class="msg ${m.pinned ? 'pinned' : ''}"><b>${m.title}</b> <span style="color:var(--muted);font-size:11px;">[${m.dept}]</span><div style="font-size:13px;margin-top:4px;">${m.body}</div></div>`).join('');
-      dashNotices.innerHTML = msgHtml;
-      inbox.innerHTML = msgHtml;
-
-      const q = (searchBox.value || '').toLowerCase();
-      const df = filterDept.value || 'ALL';
-      const filtered = stus.filter(s => (df === 'ALL' || s.dept === df) && (!q || s.reg.includes(q) || s.name.toLowerCase().includes(q) || s.dept.toLowerCase().includes(q)));
-      stuRows.innerHTML = filtered.map(s => `<tr class="stu-row" onclick="regNo.value='${s.reg}';stuName.value='${s.name}';stuDept.value='${s.dept}';stuCgpa.value='${s.cgpa}';stuAtt.value='${s.att}';stuFeeAmt.value='${s.feeAmt}';stuFeeStatus.value='${s.feeStatus}';"><td>${s.reg}</td><td>${s.name}</td><td>${s.dept}</td><td>${s.cgpa}</td><td><span class="badge ${s.att>=75?'ok':'risk'}">${s.att}%</span></td><td>${s.feeStatus}</td></tr>`).join('');
-
-      feeRows.innerHTML = stus.map(s => `<tr><td>${s.reg}</td><td>${s.name}</td><td>?${s.feeAmt}</td><td><span class="badge ${s.feeStatus==='Paid'?'ok':'warn'}">${s.feeStatus}</span></td><td><button class="btn" onclick="toggleFee('${s.reg}')">Toggle</button></td></tr>`).join('');
-      leaveList.innerHTML = load(LV_KEY, []).map(l => `<div class="msg"><b>${l.reg}</b>: ${l.reason}</div>`).join('');
-
-      const tt = load(TT_KEY, []);
-      ttRows.innerHTML = tt.map((x, i) => `<tr><td>${x.day}</td><td>${x.time}</td><td>${x.sub}</td><td>${x.room}</td><td><button class="btn danger" onclick="delSlot(${i})">X</button></td></tr>`).join('');
-
-      const cr = load(CR_KEY, []);
-      courseRows.innerHTML = cr.map((x, i) => `<tr><td>${x.name}</td><td>${x.cred}</td><td>${x.grade}</td><td><button class="btn danger" onclick="delCourse(${i})">X</button></td></tr>`).join('');
-      const totCred = cr.reduce((a, b) => a + Number(b.cred), 0);
-      const sgpa = totCred ? (cr.reduce((a, b) => a + Number(b.cred) * Number(b.grade), 0) / totCred).toFixed(2) : '0.00';
-      sgpaVal.textContent = sgpa;
-    }
-
-    initData();
-    populateDeptSelects();
-    const savedCreds = load(SAVED_KEY, null);
-    if (savedCreds) { userId.value = savedCreds.id || ''; password.value = savedCreds.pass || ''; saveCredsCheck.checked = true; }
-    updateTimerDisplay();
+    renderHint();
   </script>
-<section id="cfpAcademicsHub" style="max-width:1280px;margin:24px auto;padding:20px;border-radius:16px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,0.2);font-family:system-ui,sans-serif;">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px;">
-    <div>
-      <h2 style="margin:0;font-size:20px;color:#fff;">Academic Analytics, Timetable & Result Hub</h2>
-      <p style="margin:4px 0 0;font-size:13px;color:#94a3b8;">Student: Shana Singh (12414576) � Mon�Fri Schedule � Subject Grades & CGPA</p>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <select id="cfpYearFilter" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;">
-        <option value="ALL">All Years</option>
-        <option value="1st Year">1st Year</option>
-        <option value="2nd Year">2nd Year</option>
-        <option value="3rd Year">3rd Year</option>
-        <option value="4th Year">4th Year</option>
-      </select>
-      <select id="cfpStudentSelect" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;"></select>
-    </div>
-  </div>
-
-  <div id="cfpSummaryCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px;"></div>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:22px;">
-    <div style="background:#1e293b;padding:16px;border-radius:12px;">
-      <h3 style="margin:0 0 10px;font-size:15px;">Student Score Comparison (Topper vs Lowest)</h3>
-      <canvas id="cfpStudentChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
-    </div>
-    <div style="background:#1e293b;padding:16px;border-radius:12px;">
-      <h3 style="margin:0 0 10px;font-size:15px;">Subject-wise Result (%)</h3>
-      <canvas id="cfpSubjectChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
-    </div>
-  </div>
-
-  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;">
-    <h3 style="margin:0 0 10px;font-size:15px;">Year-wise Student Performance Overview</h3>
-    <canvas id="cfpYearChart" width="1040" height="190" style="width:100%;height:auto;"></canvas>
-  </div>
-
-  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;overflow-x:auto;">
-    <h3 style="margin:0 0 10px;font-size:15px;">Result Section � Subject-wise Marks, Grade & CGPA</h3>
-    <table id="cfpResultTable" style="width:100%;border-collapse:collapse;font-size:13px;">
-      <thead>
-        <tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;">
-          <th style="padding:8px;">Subject</th>
-          <th style="padding:8px;">Marks</th>
-          <th style="padding:8px;">Grade</th>
-          <th style="padding:8px;">Grade Point</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
-
-  <div style="background:#1e293b;padding:16px;border-radius:12px;overflow-x:auto;">
-    <h3 style="margin:0 0 10px;font-size:15px;">All Students Timetable (Monday � Friday)</h3>
-    <table id="cfpTimetableTable" style="width:100%;border-collapse:collapse;font-size:12.5px;">
-      <thead>
-        <tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;">
-          <th style="padding:8px;">Day</th>
-          <th style="padding:8px;">09:00�10:00</th>
-          <th style="padding:8px;">10:15�11:15</th>
-          <th style="padding:8px;">11:30�12:30</th>
-          <th style="padding:8px;">02:00�03:00</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
-</section>
-
-<section id="cfpAcademicsHub" style="max-width:1280px;margin:24px auto;padding:20px;border-radius:16px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,0.2);font-family:system-ui,sans-serif;">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px;">
-    <div>
-      <h2 style="margin:0;font-size:20px;color:#fff;">Academic Analytics, Timetable & Result Hub</h2>
-      <p style="margin:4px 0 0;font-size:13px;color:#94a3b8;">Student: Shana Singh (12414576) • Mon–Fri Schedule • Subject Grades & CGPA</p>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <select id="cfpYearFilter" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;">
-        <option value="ALL">All Years</option>
-        <option value="1st Year">1st Year</option>
-        <option value="2nd Year">2nd Year</option>
-        <option value="3rd Year">3rd Year</option>
-        <option value="4th Year">4th Year</option>
-      </select>
-      <select id="cfpStudentSelect" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;"></select>
-    </div>
-  </div>
-  <div id="cfpSummaryCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px;"></div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:22px;">
-    <div style="background:#1e293b;padding:16px;border-radius:12px;">
-      <h3 style="margin:0 0 10px;font-size:15px;">Student Score Comparison (Topper vs Lowest)</h3>
-      <canvas id="cfpStudentChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
-    </div>
-    <div style="background:#1e293b;padding:16px;border-radius:12px;">
-      <h3 style="margin:0 0 10px;font-size:15px;">Subject-wise Result (%)</h3>
-      <canvas id="cfpSubjectChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
-    </div>
-  </div>
-  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;">
-    <h3 style="margin:0 0 10px;font-size:15px;">Year-wise Student Performance Overview</h3>
-    <canvas id="cfpYearChart" width="1040" height="190" style="width:100%;height:auto;"></canvas>
-  </div>
-  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;overflow-x:auto;">
-    <h3 style="margin:0 0 10px;font-size:15px;">Result Section — Subject-wise Marks, Grade & CGPA</h3>
-    <table id="cfpResultTable" style="width:100%;border-collapse:collapse;font-size:13px;">
-      <thead><tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;"><th style="padding:8px;">Subject</th><th style="padding:8px;">Marks</th><th style="padding:8px;">Grade</th><th style="padding:8px;">Grade Point</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <div style="background:#1e293b;padding:16px;border-radius:12px;overflow-x:auto;">
-    <h3 style="margin:0 0 10px;font-size:15px;">All Students Timetable (Monday – Friday)</h3>
-    <table id="cfpTimetableTable" style="width:100%;border-collapse:collapse;font-size:12.5px;">
-      <thead><tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;"><th style="padding:8px;">Day</th><th style="padding:8px;">09:00–10:00</th><th style="padding:8px;">10:15–11:15</th><th style="padding:8px;">11:30–12:30</th><th style="padding:8px;">02:00–03:00</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-</section>
-<section id="cfpAcademicsHub" style="max-width:1280px;margin:24px auto;padding:20px;border-radius:16px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,0.2);font-family:system-ui,sans-serif;">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px;">
-    <div>
-      <h2 style="margin:0;font-size:20px;color:#fff;">Academic Analytics, Timetable & Result Hub</h2>
-      <p style="margin:4px 0 0;font-size:13px;color:#94a3b8;">Student: Shana Singh (12414576) • Mon–Fri Schedule • Subject Grades & CGPA</p>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <select id="cfpYearFilter" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;">
-        <option value="ALL">All Years</option>
-        <option value="1st Year">1st Year</option>
-        <option value="2nd Year">2nd Year</option>
-        <option value="3rd Year">3rd Year</option>
-        <option value="4th Year">4th Year</option>
-      </select>
-      <select id="cfpStudentSelect" style="padding:8px 12px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;"></select>
-    </div>
-  </div>
-  <div id="cfpSummaryCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px;"></div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:22px;">
-    <div style="background:#1e293b;padding:16px;border-radius:12px;">
-      <h3 style="margin:0 0 10px;font-size:15px;">Student Score Comparison (Topper vs Lowest)</h3>
-      <canvas id="cfpStudentChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
-    </div>
-    <div style="background:#1e293b;padding:16px;border-radius:12px;">
-      <h3 style="margin:0 0 10px;font-size:15px;">Subject-wise Result (%)</h3>
-      <canvas id="cfpSubjectChart" width="520" height="230" style="width:100%;height:auto;"></canvas>
-    </div>
-  </div>
-  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;">
-    <h3 style="margin:0 0 10px;font-size:15px;">Year-wise Student Performance Overview</h3>
-    <canvas id="cfpYearChart" width="1040" height="190" style="width:100%;height:auto;"></canvas>
-  </div>
-  <div style="background:#1e293b;padding:16px;border-radius:12px;margin-bottom:22px;overflow-x:auto;">
-    <h3 style="margin:0 0 10px;font-size:15px;">Result Section — Subject-wise Marks, Grade & CGPA</h3>
-    <table id="cfpResultTable" style="width:100%;border-collapse:collapse;font-size:13px;">
-      <thead><tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;"><th style="padding:8px;">Subject</th><th style="padding:8px;">Marks</th><th style="padding:8px;">Grade</th><th style="padding:8px;">Grade Point</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <div style="background:#1e293b;padding:16px;border-radius:12px;overflow-x:auto;">
-    <h3 style="margin:0 0 10px;font-size:15px;">All Students Timetable (Monday – Friday)</h3>
-    <table id="cfpTimetableTable" style="width:100%;border-collapse:collapse;font-size:12.5px;">
-      <thead><tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;"><th style="padding:8px;">Day</th><th style="padding:8px;">09:00–10:00</th><th style="padding:8px;">10:15–11:15</th><th style="padding:8px;">11:30–12:30</th><th style="padding:8px;">02:00–03:00</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-</section>
-<script>
-(function(){
-  const capSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>';
-  function applyStudentAvatar(){
-    const regEl = Array.from(document.querySelectorAll('span,div,p,button')).find(el => el.children.length === 0 && /^\d{7,10}$/.test(el.textContent.trim()));
-    if(!regEl) return;
-    const reg = regEl.textContent.trim();
-    const pill = regEl.parentElement;
-    if(!pill) return;
-    const badge = Array.from(pill.querySelectorAll('div,span')).find(el => el !== regEl && el.children.length === 0 && el.textContent.trim().length <= 2);
-    if(!badge) return;
-    const photo = localStorage.getItem('student_photo_' + reg) || localStorage.getItem('studentPhoto') || localStorage.getItem('userPhoto');
-    badge.style.overflow = 'hidden'; badge.style.display = 'flex'; badge.style.alignItems = 'center'; badge.style.justifyContent = 'center';
-    badge.innerHTML = photo ? '<img src="' + photo + '" alt="Student" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' : capSVG;
-  }
-  setInterval(applyStudentAvatar, 800);
-
-  const students = [
-    { reg:'12414576', name:'Shana Singh', year:'3rd Year', dept:'B.Tech', marks:{DSA:94,OS:91,DBMS:92,CN:89,AI:95} },
-    { reg:'12414577', name:'Aarav Mehta', year:'3rd Year', dept:'B.Tech', marks:{DSA:97,OS:95,DBMS:96,CN:94,AI:98} },
-    { reg:'12414578', name:'Riya Verma', year:'2nd Year', dept:'BCA', marks:{DSA:78,OS:74,DBMS:80,CN:72,AI:76} },
-    { reg:'12414579', name:'Kabir Sharma', year:'1st Year', dept:'B.Tech', marks:{DSA:58,OS:62,DBMS:55,CN:60,AI:63} },
-    { reg:'12414580', name:'Neha Kumari', year:'4th Year', dept:'B.Tech', marks:{DSA:88,OS:86,DBMS:90,CN:85,AI:89} }
-  ];
-  const timetable = {
-    '1st Year': [['Monday','Programming C','Maths I','Digital Logic','Workshop'],['Tuesday','Maths I','Programming C','Communication','Lab I'],['Wednesday','Digital Logic','Physics','Programming C','Library'],['Thursday','Physics','Maths I','Workshop','Sports'],['Friday','Communication','Lab I','Seminar','Review']],
-    '2nd Year': [['Monday','OOP Java','DBMS','Discrete Math','SQL Lab'],['Tuesday','DBMS','OS Basics','OOP Java','Tutorial'],['Wednesday','Discrete Math','Web Dev','DBMS','Lab II'],['Thursday','OS Basics','OOP Java','Aptitude','Club'],['Friday','Web Dev','Lab II','Mock Test','Mentoring']],
-    '3rd Year': [['Monday','DSA C++','OS','DBMS','DSA Lab'],['Tuesday','CN','AI & ML','DSA C++','Project'],['Wednesday','DBMS','DSA C++','CN','Cloud Lab'],['Thursday','AI & ML','OS','Elective','Seminar'],['Friday','Mock Interview','CN','Lab Review','Coding Club']],
-    '4th Year': [['Monday','Distributed Sys','AI Ethics','Capstone','Lab'],['Tuesday','Capstone','Cloud Arch','Elective','Placement'],['Wednesday','AI Ethics','Distributed Sys','Review','Tech Talk'],['Thursday','Placement','Capstone','Cloud Arch','Demo'],['Friday','Viva Prep','Internship Sync','Report','Showcase']]
-  };
-  const gradeInfo = m => m>=90?['A+',10]:m>=80?['A',9]:m>=70?['B+',8]:m>=60?['B',7]:['C',6];
-  const avgScore = s => +(Object.values(s.marks).reduce((a,b)=>a+b,0)/Object.values(s.marks).length).toFixed(1);
-  const calcCGPA = s => +(Object.values(s.marks).map(m=>gradeInfo(m)[1]).reduce((a,b)=>a+b,0)/Object.values(s.marks).length).toFixed(2);
-
-  function drawBars(id, labels, values, colors, maxVal){
-    const c = document.getElementById(id); if(!c) return;
-    const ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
-    const padL=44,padB=38,padT=20,padR=16,w=c.width-padL-padR,h=c.height-padT-padB,gap=w/labels.length;
-    ctx.strokeStyle='#334155'; ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,padT+h); ctx.lineTo(padL+w,padT+h); ctx.stroke();
-    labels.forEach((lbl,i)=>{
-      const val=values[i], bh=(val/maxVal)*h, x=padL+i*gap+gap*0.18, bw=Math.max(18,gap*0.64), y=padT+h-bh;
-      ctx.fillStyle=colors[i%colors.length]; ctx.fillRect(x,y,bw,bh);
-      ctx.fillStyle='#e2e8f0'; ctx.font='11px system-ui'; ctx.textAlign='center'; ctx.fillText(val,x+bw/2,y-5);
-      ctx.fillStyle='#94a3b8'; ctx.fillText(lbl.slice(0,11),x+bw/2,padT+h+16);
-    });
-  }
-
-  const yearSel = document.getElementById('cfpYearFilter');
-  const stuSel = document.getElementById('cfpStudentSelect');
-  function populateStudents(){
-    const yr = yearSel.value;
-    const list = yr==='ALL' ? students : students.filter(s=>s.year===yr);
-    stuSel.innerHTML = list.map(s=>`<option value="${s.reg}">${s.name} (${s.reg} • ${s.year})</option>`).join('');
-    stuSel.value = list.some(s=>s.reg==='12414576') ? '12414576' : (list[0]?.reg || '12414576');
-    renderAll();
-  }
-  function renderAll(){
-    const yr = yearSel.value;
-    const sorted = [...students].sort((a,b)=>avgScore(b)-avgScore(a));
-    const topper = sorted[0], lowest = sorted[sorted.length-1];
-    const cur = students.find(s=>s.reg===stuSel.value) || students[0];
-    const curAvg = avgScore(cur), curCGPA = calcCGPA(cur);
-    const overall = curAvg>=90?'Outstanding':curAvg>=75?'Good':'Needs Improvement';
-    document.getElementById('cfpSummaryCards').innerHTML = `
-      <div style="background:#1e293b;padding:14px;border-radius:12px;"><div style="color:#94a3b8;font-size:12px;">Selected Student</div><div style="font-size:17px;font-weight:700;">${cur.name}</div><div style="font-size:12px;color:#38bdf8;">${cur.year} • ${cur.dept}</div></div>
-      <div style="background:#1e293b;padding:14px;border-radius:12px;"><div style="color:#94a3b8;font-size:12px;">CGPA & Overall</div><div style="font-size:17px;font-weight:700;">${curCGPA} / 10</div><div style="font-size:12px;color:#4ade80;">${overall} (${curAvg}%)</div></div>
-      <div style="background:#1e293b;padding:14px;border-radius:12px;"><div style="color:#94a3b8;font-size:12px;">Topper</div><div style="font-size:17px;font-weight:700;">${topper.name}</div><div style="font-size:12px;color:#facc15;">${avgScore(topper)}% • ${topper.year}</div></div>
-      <div style="background:#1e293b;padding:14px;border-radius:12px;"><div style="color:#94a3b8;font-size:12px;">Lowest Result</div><div style="font-size:17px;font-weight:700;">${lowest.name}</div><div style="font-size:12px;color:#f87171;">${avgScore(lowest)}% • ${lowest.year}</div></div>`;
-    document.querySelector('#cfpResultTable tbody').innerHTML = Object.entries(cur.marks).map(([sub,m])=>{
-      const [g,gp] = gradeInfo(m);
-      return `<tr style="border-bottom:1px solid #334155;"><td style="padding:8px;">${sub}</td><td style="padding:8px;">${m}/100</td><td style="padding:8px;">${g}</td><td style="padding:8px;">${gp}</td></tr>`;
-    }).join('');
-    const rows = timetable[yr==='ALL'?cur.year:yr] || timetable['3rd Year'];
-    document.querySelector('#cfpTimetableTable tbody').innerHTML = rows.map(r=>`<tr style="border-bottom:1px solid #334155;"><td style="padding:8px;font-weight:600;">${r[0]}</td><td style="padding:8px;">${r[1]}</td><td style="padding:8px;">${r[2]}</td><td style="padding:8px;">${r[3]}</td><td style="padding:8px;">${r[4]}</td></tr>`).join('');
-    drawBars('cfpStudentChart', sorted.map(s=>s.name.split(' ')[0]), sorted.map(avgScore), ['#22c55e','#38bdf8','#a78bfa','#f59e0b','#ef4444'], 100);
-    const subs = Object.keys(cur.marks);
-    drawBars('cfpSubjectChart', subs, subs.map(k=>cur.marks[k]), ['#6366f1','#06b6d4','#10b981','#f59e0b','#ec4899'], 100);
-    const years = ['1st Year','2nd Year','3rd Year','4th Year'];
-    drawBars('cfpYearChart', years, years.map(y=>{const a=students.filter(s=>s.year===y);return a.length?+(a.reduce((x,b)=>x+avgScore(b),0)/a.length).toFixed(1):0;}), ['#3b82f6','#8b5cf6','#14b8a6','#eab308'], 100);
-  }
-  yearSel.addEventListener('change', populateStudents);
-  stuSel.addEventListener('change', renderAll);
-  populateStudents();
-})();
-</script>
 </body>
 </html>
